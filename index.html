@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="Esti connects pet owners with carefully vetted sitters for walks, home visits, and in-home stays with regular updates.">
+  <meta property="og:title" content="Esti — care starts at home">
+  <meta property="og:description" content="Trusted pet sitters, thoughtful pet care, and peace of mind for owners.">
+  <meta property="og:type" content="website">
+  <title>Esti — care starts at home</title>
+  <style>
+    :root {
+      --cream: #f6f1e7;
+      --paper: #fffdf8;
+      --paper-2: #f0eadf;
+      --ink: #263d2c;
+      --ink-2: #435747;
+      --muted: #788176;
+      --olive: #496449;
+      --olive-dark: #304a34;
+      --olive-soft: #e6ece2;
+      --sand: #dcc5a7;
+      --peach: #eeb99e;
+      --line: rgba(48,74,52,.14);
+      --shadow: 0 18px 50px rgba(48, 61, 43, .09);
+      --radius: 24px;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; padding: 8px 13px; border: 1px solid var(--line); border-radius: 100px; color: var(--olive); background: rgba(255,253,248,.58); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #8a9b71; box-shadow: 0 0 0 4px rgba(138,155,113,.14); }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2,.serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    h1 { font-size: clamp(48px, 7vw, 82px); line-height: .99; margin: 20px 0 22px; color: var(--olive-dark); }
+    h2 { font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; margin-bottom: 16px; color: var(--olive-dark); }
+    h3 { font-size: 19px; line-height: 1.25; }
+    .lead { max-width: 610px; color: #647064; font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
+    .section { padding: 104px 0; }
+    .section-head { max-width: 710px; margin-bottom: 42px; }
+    .section-head p { color: var(--muted); font-size: 17px; max-width: 600px; margin-bottom: 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; border: 0; border-radius: 999px; padding: 0 23px; color: white; background: var(--olive); font-size: 14px; font-weight: 750; box-shadow: 0 10px 24px rgba(48,74,52,.17); transition: .2s ease; }
+    .btn:hover { transform: translateY(-2px); background: var(--olive-dark); box-shadow: 0 14px 26px rgba(48,74,52,.22); }
+    .btn.secondary { background: transparent; color: var(--olive-dark); border: 1px solid rgba(48,74,52,.24); box-shadow: none; }
+    .btn.secondary:hover { background: var(--olive-soft); }
+    .btn.small { min-height: 42px; padding: 0 17px; font-size: 13px; }
+    .text-link { color: var(--olive); font-weight: 750; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+    .text-link:hover { color: var(--olive-dark); }
+    .top-note { background: var(--olive-dark); color: #f8f2e7; text-align: center; padding: 8px 14px; font-size: 12px; letter-spacing: .02em; }
+    .top-note strong { color: #f0c4a8; }
+    .header { position: sticky; z-index: 20; top: 0; backdrop-filter: blur(18px); background: rgba(246,241,231,.88); border-bottom: 1px solid rgba(48,74,52,.09); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-mark { width: 38px; height: 38px; color: var(--olive); }
+    .brand-name { font-family: var(--serif); color: var(--olive-dark); font-size: 29px; line-height: 1; letter-spacing: -.04em; }
+    .brand-caption { display: block; color: #71806d; font-size: 9px; letter-spacing: .12em; margin-top: 3px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #586656; font-size: 13px; font-weight: 650; }
+    .nav-links a { position: relative; padding: 9px 0; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 1px; left: 0; height: 2px; width: 0; background: var(--olive); transition: .2s; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta { min-height: 43px; padding-inline: 18px; font-size: 12px; }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--olive); font-size: 21px; }
+
+    /* hero */
+    .hero { padding: 54px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 44px; align-items: center; }
+    .hero-copy { padding: 18px 0 20px; }
+    .hero h1 { font-size: clamp(46px, 5.8vw, 72px); }
+    .hero-copy .lead { max-width: 550px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-proof { display: flex; align-items: center; gap: 14px; margin-top: 34px; color: #778174; font-size: 12px; }
+    .avatar-stack { display: flex; padding-left: 4px; }
+    .avatar-stack span { width: 31px; height: 31px; margin-left: -5px; border-radius: 50%; border: 2px solid var(--cream); display: grid; place-items: center; background: #e4d1b9; font-size: 15px; }
+    .avatar-stack span:nth-child(2) { background: #d7e2d2; }
+    .avatar-stack span:nth-child(3) { background: #ecd4c4; }
+    /* Hero visual: a simple photo card avoids overlapping decorations and awkward crops. */
+    .hero-visual { position: relative; overflow: hidden; border-radius: 30px; background: var(--paper); box-shadow: var(--shadow); border: 1px solid rgba(48,74,52,.08); }
+    .hero-photo { width: 100%; aspect-ratio: 1.12 / 1; overflow: hidden; background: #e8dfd1; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+    .hero-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 21px 20px; }
+    .hero-caption-copy { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hero-caption-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 15px; display: grid; place-items: center; color: var(--olive); background: var(--olive-soft); font-size: 20px; }
+    .hero-caption b { display: block; color: var(--ink); font-size: 13px; }
+    .hero-caption small { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .hero-caption-note { flex: 0 0 auto; color: var(--olive); background: #f0eadf; border-radius: 99px; padding: 8px 11px; font-size: 10px; font-weight: 750; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 64px; }
+    .stat { border-top: 1px solid var(--line); padding-top: 16px; }
+    .stat strong { display: block; color: var(--olive-dark); font-family: var(--serif); font-size: 30px; font-weight: 500; }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    /* trust strip */
+    .trust-strip { background: var(--paper); border-block: 1px solid var(--line); padding: 22px 0; }
+    .trust-items { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .trust-item { display: flex; gap: 12px; align-items: center; color: var(--ink-2); font-weight: 680; font-size: 13px; }
+    .trust-item i { width: 37px; height: 37px; border-radius: 13px; display: grid; place-items: center; background: var(--olive-soft); color: var(--olive); font-style: normal; font-size: 18px; flex-shrink: 0; }
+
+    /* service cards */
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; min-height: 245px; position: relative; overflow: hidden; transition: .2s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .service-icon { width: 54px; height: 54px; border-radius: 18px; background: var(--olive-soft); display: grid; place-items: center; font-size: 25px; margin-bottom: 28px; }
+    .service-card:nth-child(2) .service-icon { background: #f4e5d8; }
+    .service-card:nth-child(3) .service-icon { background: #e7e5f1; }
+    .service-card h3 { margin-bottom: 9px; color: var(--olive-dark); }
+    .service-card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .price-note { color: var(--olive); font-size: 12px; font-weight: 750; }
+    .service-number { position: absolute; right: 23px; top: 20px; font-family: var(--serif); font-size: 33px; color: rgba(48,74,52,.12); }
+
+    /* sitter catalog */
+    .sitters-section { background: #eee9df; }
+    .catalog-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 28px; }
+    .field { min-height: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); padding: 0 15px; outline: none; }
+    .field:focus { border-color: var(--olive); box-shadow: 0 0 0 3px rgba(73,100,73,.1); }
+    .search-field { flex: 1 1 230px; }
+    .catalog-tools select { min-width: 180px; }
+    .sitter-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .sitter-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: .2s; }
+    .sitter-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .sitter-image { height: 205px; position: relative; overflow: hidden; background: #ddd4c4; }
+    .sitter-image img { width: 100%; height: 100%; object-fit: cover; }
+    .sitter-badge { position: absolute; top: 13px; left: 13px; border-radius: 99px; padding: 7px 10px; background: rgba(255,253,248,.94); color: var(--olive-dark); font-size: 10px; font-weight: 800; }
+    .sitter-heart { position: absolute; right: 13px; top: 13px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,253,248,.94); color: #9c766a; font-size: 18px; }
+    .sitter-heart.liked { background: #f3ded6; color: #b65c4e; }
+    .sitter-info { padding: 19px; }
+    .sitter-name-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .sitter-name-row h3 { margin: 0; font-size: 18px; }
+    .rating { font-size: 12px; color: #a2743c; font-weight: 800; white-space: nowrap; }
+    .sitter-meta { display: flex; flex-wrap: wrap; gap: 9px; color: var(--muted); font-size: 11px; margin: 9px 0 12px; }
+    .sitter-info p { color: #667064; font-size: 13px; min-height: 42px; margin-bottom: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .chip { display: inline-flex; border-radius: 99px; padding: 6px 9px; background: #edf0e9; color: #63725d; font-size: 10px; font-weight: 700; }
+    .sitter-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .sitter-price strong { display: block; color: var(--olive-dark); font-size: 16px; }
+    .sitter-price small { color: var(--muted); font-size: 10px; }
+    .catalog-foot { margin-top: 22px; display: flex; justify-content: space-between; gap: 20px; align-items: center; color: var(--muted); font-size: 12px; }
+    .empty-state { grid-column: 1/-1; background: var(--paper); border-radius: 20px; padding: 45px 20px; text-align: center; color: var(--muted); }
+
+    /* how */
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 24px 20px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,253,248,.62); counter-increment: step; }
+    .step::before { content: '0' counter(step); display: block; margin-bottom: 28px; font-family: var(--serif); font-size: 27px; color: #9ca88f; }
+    .step h3 { margin-bottom: 8px; color: var(--olive-dark); }
+    .step p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    /* app */
+    .app-section { background: var(--olive-dark); color: #f8f4eb; overflow: hidden; }
+    .app-section h2 { color: #fff8ec; }
+    .app-section .section-head p { color: #d1d9cb; }
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .app-points { display: grid; gap: 18px; margin: 32px 0; }
+    .app-point { display: flex; align-items: flex-start; gap: 14px; }
+    .app-point .mini-icon { width: 39px; height: 39px; flex-shrink: 0; border-radius: 13px; background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 17px; }
+    .app-point b { display: block; font-size: 14px; margin-bottom: 3px; }
+    .app-point span { color: #d0d8c9; font-size: 12px; }
+    .app-switch { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
+    .app-tab { border: 1px solid rgba(255,255,255,.22); color: #eaf0e5; background: transparent; border-radius: 99px; padding: 9px 14px; font-size: 11px; font-weight: 750; }
+    .app-tab.active { background: #f4eee3; color: var(--olive-dark); border-color: #f4eee3; }
+    .phone-wrap { display: flex; align-items: center; justify-content: center; position: relative; min-height: 570px; }
+    .phone-wrap::before { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; background: rgba(255,255,255,.07); }
+    .phone { position: relative; z-index: 1; width: 286px; min-height: 550px; background: #fffdf8; color: var(--ink); border: 8px solid #293d30; border-radius: 40px; padding: 14px; box-shadow: 0 35px 70px rgba(0,0,0,.28); }
+    .phone-notch { width: 82px; height: 16px; border-radius: 0 0 14px 14px; background: #293d30; margin: -14px auto 16px; }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 800; color: var(--olive); }
+    .phone-title { font-family: var(--serif); font-size: 27px; margin: 21px 0 3px; color: var(--olive-dark); }
+    .phone-sub { color: var(--muted); font-size: 10px; margin-bottom: 16px; }
+    .phone-banner { border-radius: 17px; background: linear-gradient(135deg,#dce7d7,#f0d7c2); padding: 14px; min-height: 117px; overflow: hidden; position: relative; }
+    .phone-banner b { display: block; max-width: 130px; font-family: var(--serif); font-size: 19px; line-height: 1.1; color: var(--olive-dark); }
+    .phone-banner small { display: block; margin-top: 8px; color: #60725c; font-size: 9px; }
+    .phone-banner .emoji { position: absolute; right: 9px; bottom: -4px; font-size: 66px; filter: drop-shadow(0 5px 5px rgba(0,0,0,.12)); }
+    .phone-label { font-size: 12px; font-weight: 800; margin: 17px 0 9px; }
+    .phone-person { display: flex; align-items: center; gap: 10px; background: #f4f1e9; border-radius: 13px; padding: 9px; margin-bottom: 8px; }
+    .phone-person img { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; }
+    .phone-person b { display: block; font-size: 10px; }
+    .phone-person small { color: var(--muted); font-size: 9px; }
+    .phone-person em { margin-left: auto; font-size: 10px; color: #9c743c; font-style: normal; font-weight: 800; }
+    .phone-nav { position: absolute; bottom: 8px; left: 15px; right: 15px; display: flex; justify-content: space-around; border-top: 1px solid var(--line); padding-top: 10px; color: #879181; font-size: 9px; }
+    .phone-nav span:first-child { color: var(--olive); font-weight: 800; }
+    .phone-screen { min-height: 420px; }
+    .phone-map { height: 166px; margin: 18px 0 13px; border-radius: 15px; background: #e6eadf; position: relative; overflow: hidden; }
+    .phone-map svg { width: 100%; height: 100%; }
+    .phone-status { border-radius: 13px; padding: 11px; background: #edf2e8; font-size: 10px; color: var(--olive-dark); display: flex; gap: 8px; align-items: center; }
+    .phone-status span { width: 8px; height: 8px; border-radius: 50%; background: #79a36e; box-shadow: 0 0 0 4px rgba(121,163,110,.15); }
+    .phone-report { display: flex; gap: 9px; margin-top: 13px; }
+    .phone-report div { flex: 1; height: 76px; border-radius: 12px; background: linear-gradient(140deg,#c7d7c0,#e8d0bc); display: grid; place-items: center; font-size: 27px; }
+    .phone-card { border: 1px solid var(--line); border-radius: 13px; padding: 12px; margin-top: 10px; font-size: 10px; }
+    .phone-card b { display: block; font-size: 12px; margin-bottom: 4px; }
+
+    /* safety */
+    .safety-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 54px; align-items: center; }
+    .safety-art { background: #e2e8dc; min-height: 410px; border-radius: 40% 40% 24px 24px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .safety-art .big-paw { font-size: 150px; opacity: .18; color: var(--olive); }
+    .safety-art .shield { position: absolute; width: 155px; height: 175px; display: grid; place-items: center; background: var(--paper); clip-path: polygon(50% 0, 94% 18%, 88% 65%, 50% 100%, 12% 65%, 6% 18%); color: var(--olive); font-size: 64px; filter: drop-shadow(0 12px 15px rgba(48,74,52,.16)); }
+    .safety-list { display: grid; gap: 19px; margin-top: 28px; }
+    .safety-row { display: flex; gap: 13px; align-items: flex-start; }
+    .safety-row .check { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--olive-soft); color: var(--olive); font-weight: 900; }
+    .safety-row b { display: block; font-size: 14px; margin-bottom: 3px; }
+    .safety-row span { color: var(--muted); font-size: 13px; }
+    .notice { margin-top: 22px; padding: 14px 16px; background: #f3e7d9; border-radius: 14px; color: #80674e; font-size: 11px; }
+
+    /* about */
+    .about-section { background: #eee9df; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+    .about-card { background: var(--paper); border-radius: var(--radius); padding: 28px; border: 1px solid var(--line); }
+    .mission-quote { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.25; color: var(--olive-dark); margin: 16px 0 20px; }
+    .city-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .city-pills span { padding: 8px 12px; border-radius: 99px; background: var(--olive-soft); color: var(--olive); font-size: 11px; font-weight: 750; }
+    .faq-list { display: grid; gap: 10px; max-width: 820px; }
+    .faq { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; overflow: hidden; }
+    .faq button { width: 100%; border: 0; background: transparent; padding: 19px 21px; display: flex; align-items: center; justify-content: space-between; text-align: left; color: var(--ink); font-weight: 760; font-size: 14px; }
+    .faq button span:last-child { color: var(--olive); font-size: 22px; transition: transform .2s; }
+    .faq.open button span:last-child { transform: rotate(45deg); }
+    .faq-content { display: none; padding: 0 21px 19px; color: var(--muted); font-size: 13px; max-width: 700px; }
+    .faq.open .faq-content { display: block; }
+
+    /* CTA and footer */
+    .final-cta { padding: 72px 0; }
+    .cta-box { background: var(--olive); border-radius: 30px; color: #fff8ed; padding: 52px; display: flex; align-items: center; justify-content: space-between; gap: 30px; position: relative; overflow: hidden; }
+    .cta-box::after { content: '♡'; position: absolute; right: 30%; top: -68px; color: rgba(255,255,255,.08); font-family: var(--serif); font-size: 260px; }
+    .cta-box h2 { color: #fff8ed; font-size: clamp(34px,4vw,48px); max-width: 580px; margin-bottom: 12px; }
+    .cta-box p { color: #dce5d8; margin: 0; max-width: 530px; }
+    .cta-box .btn { background: #f5eede; color: var(--olive-dark); position: relative; z-index: 1; flex-shrink: 0; }
+    footer { background: #243a2a; color: #f4f0e6; padding: 48px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 35px; padding-bottom: 36px; }
+    footer .brand-name { color: #f5f0e5; }
+    footer .brand-caption { color: #b6c3b0; }
+    .footer-desc { color: #bdc9b8; font-size: 12px; max-width: 230px; margin-top: 15px; }
+    .footer-col b { display: block; font-size: 12px; margin-bottom: 15px; color: #f1e7d6; }
+    .footer-col a { display: block; color: #bac6b5; font-size: 12px; margin: 9px 0; }
+    .footer-col a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px; display: flex; justify-content: space-between; gap: 15px; color: #9eae9c; font-size: 10px; }
+    .demo-disclaimer { color: #f2cfac; }
+
+    /* modal + toast */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(21,34,25,.54); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(490px,100%); border-radius: 24px; padding: 29px; background: var(--paper); box-shadow: 0 30px 90px rgba(0,0,0,.25); position: relative; max-height: 90vh; overflow-y: auto; }
+    .modal-close { position: absolute; right: 17px; top: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--olive-soft); color: var(--olive); font-size: 20px; }
+    .modal h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--olive-dark); margin: 6px 30px 8px 0; }
+    .modal p { color: var(--muted); font-size: 13px; }
+    .form-grid { display: grid; gap: 11px; margin-top: 18px; }
+    .form-grid label { display: grid; gap: 6px; color: var(--ink-2); font-size: 11px; font-weight: 750; }
+    .form-grid input, .form-grid select, .form-grid textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); padding: 12px; outline: none; }
+    .form-grid textarea { min-height: 75px; resize: vertical; }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border-color: var(--olive); }
+    .toast { position: fixed; z-index: 70; left: 50%; bottom: 25px; transform: translate(-50%,20px); background: #263d2c; color: white; border-radius: 99px; padding: 13px 20px; font-size: 13px; opacity: 0; pointer-events: none; transition: .25s; box-shadow: 0 12px 30px rgba(0,0,0,.2); max-width: calc(100% - 30px); text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .demo-label { display: inline-block; border: 1px solid rgba(73,100,73,.2); color: #78846f; background: #f7f5ee; border-radius: 99px; padding: 5px 9px; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+    @media (max-width: 960px) {
+      .nav-links { gap: 15px; font-size: 12px; }
+      .hero-grid { gap: 24px; }
+      .hero-visual { max-width: 540px; margin-left: auto; }
+      .sitter-grid { grid-template-columns: repeat(2,1fr); }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1/-1; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 30px, 560px); }
+      .section { padding: 76px 0; }
+      .top-note { font-size: 10px; }
+      .nav { min-height: 68px; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 16px 22px 22px; background: rgba(246,241,231,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 4px; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 3px; }
+      .hero { padding: 35px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 0; }
+      h1 { font-size: clamp(40px, 11vw, 58px); }
+      .hero-visual { margin: 10px 0 0; border-radius: 24px; }
+      .hero-photo { aspect-ratio: 1.18 / 1; }
+      .hero-caption { align-items: flex-start; padding: 15px; }
+      .hero-caption-note { display: none; }
+      .stats { margin-top: 42px; gap: 8px; }
+      .stat strong { font-size: 24px; }
+      .stat span { font-size: 10px; }
+      .trust-items { grid-template-columns: repeat(2,1fr); gap: 16px 12px; }
+      .trust-item { font-size: 11px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+      .sitter-grid { grid-template-columns: 1fr; }
+      .sitter-image { height: 230px; }
+      .catalog-tools { display: grid; grid-template-columns: 1fr 1fr; }
+      .search-field { grid-column: 1/-1; }
+      .catalog-tools select { min-width: 0; width: 100%; }
+      .catalog-foot { align-items: flex-start; flex-direction: column; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .step { padding: 18px 15px; }
+      .step::before { margin-bottom: 18px; }
+      .app-grid { grid-template-columns: 1fr; gap: 30px; }
+      .app-copy { order: 1; }
+      .phone-wrap { order: 2; min-height: 555px; }
+      .phone { transform: scale(.94); transform-origin: top center; }
+      .safety-grid { grid-template-columns: 1fr; gap: 30px; }
+      .safety-art { min-height: 270px; }
+      .safety-art .big-paw { font-size: 115px; }
+      .safety-art .shield { transform: scale(.8); }
+      .about-grid { grid-template-columns: 1fr; gap: 15px; }
+      .cta-box { padding: 34px 25px; flex-direction: column; align-items: flex-start; }
+      .cta-box .btn { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .footer-grid > :first-child { grid-column: 1/-1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 24px); }
+      .hero-actions .btn { width: 100%; }
+      .stats { grid-template-columns: 1fr 1fr 1fr; }
+      .catalog-tools { grid-template-columns: 1fr; }
+      .search-field { grid-column: auto; }
+      .steps { grid-template-columns: 1fr; }
+      .phone { transform: scale(.88); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="top-note"><strong>ESTI</strong> — care starts at home <span aria-hidden="true">♡</span> &nbsp; <span class="demo-disclaimer">Student project · Interactive demo</span></div>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Esti — home">
+        <svg class="brand-mark" viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M7 23 25 8l18 15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 21c-6-8-16 0 0 12 16-12 6-20 0-12Z" fill="currentColor"/><path d="M13 25v15h24V25" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/></svg>
+        <span><span class="brand-name">Esti</span><span class="brand-caption">care starts at home</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#sitters">Our sitters</a>
+        <a href="#how">How it works</a>
+        <a href="#app">App preview</a>
+        <a href="#about">About Esti</a>
+      </nav>
+      <button class="btn nav-cta" data-open-modal="owner">Find a sitter <span>↗</span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Professional pet care</span>
+          <h1>While you’re away,<br><em>they’re in good hands.</em></h1>
+          <p class="lead">We connect pet owners with carefully vetted sitters for walks, home visits, and overnight stays. You can focus on your day while your pet gets the attention they deserve.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#sitters">Find your sitter <span>→</span></a>
+            <a class="btn secondary" href="#how">How Esti works</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack"><span>🐶</span><span>🐱</span><span>🐾</span></div>
+            <span>Thoughtful pet care, with a personal touch and attention to detail.</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>1:1</strong><span>Personal attention</span></div>
+            <div class="stat"><strong>24/7</strong><span>Planned 24/7 support</span></div>
+            <div class="stat"><strong>100%</strong><span>Pet wellbeing comes first</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="A golden retriever and a tabby cat relaxing together at home">
+          <div class="hero-photo"><img src="assets/esti-hero.jpg" alt="A golden retriever and a tabby cat resting together on a sofa in a warm, welcoming home"></div>
+          <div class="hero-caption">
+            <div class="hero-caption-copy"><span class="hero-caption-icon">♡</span><span><b>Thoughtful care, every day</b><small>Thoughtful, personal attention in familiar surroundings.</small></span></div>
+            <span class="hero-caption-note">Care you can trust</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <div class="trust-item"><i>✓</i> Vetted sitters</div>
+        <div class="trust-item"><i>♡</i> Personalised care</div>
+        <div class="trust-item"><i>⌖</i> Updates and walk tracking</div>
+        <div class="trust-item"><i>✳</i> Owner support</div>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Esti services</span>
+          <h2>Care that fits<br>into your life.</h2>
+          <p>Choose the care your pet needs: a short home visit, an active walk, or a comfortable stay while you are away.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01</span><div class="service-icon">🐕</div>
+            <h3>Dog walks</h3>
+            <p>Your sitter will take your pet for a walk, give them personal attention, and send a photo update. You will be able to view the route in the app.</p>
+            <span class="price-note">Demo price: from ₽900 / walk</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span><div class="service-icon">🏡</div>
+            <h3>Home visits</h3>
+            <p>Feeding, fresh water, playtime, litter-box cleaning, and attentive care in your pet’s familiar surroundings.</p>
+            <span class="price-note">Demo price: from ₽700 / visit</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span><div class="service-icon">🌙</div>
+            <h3>Pet sitting</h3>
+            <p>A comfortable stay with a vetted sitter when you are away on holiday, on a business trip, or for the weekend.</p>
+            <span class="price-note">Demo price: from ₽1,800 / day</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sitters-section" id="sitters">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">People you can trust</span>
+          <h2>Meet<br>our sitters.</h2>
+          <p>Every pet has a unique personality. That is why finding the right person matters more than simply finding someone available.</p>
+        </div>
+        <div class="catalog-foot" style="margin:-22px 0 24px;color:var(--ink-2)"><span>Experienced in pet care? Join the Esti team.</span><button class="btn secondary small" type="button" data-open-modal="sitter">Become a sitter ↗</button></div>
+        <div class="catalog-tools" aria-label="Sitter filters">
+          <input class="field search-field" id="sitterSearch" type="search" placeholder="Search by name or area…" aria-label="Search by name or area">
+          <select class="field" id="serviceFilter" aria-label="Filter by service">
+            <option value="all">All services</option><option value="walk">Dog walks</option><option value="home">Home visits</option><option value="stay">Pet sitting</option>
+          </select>
+          <select class="field" id="areaFilter" aria-label="Filter by area">
+            <option value="all">All areas</option><option value="center">City centre</option><option value="north">North</option><option value="south">South</option><option value="west">West</option>
+          </select>
+        </div>
+        <div class="sitter-grid" id="sitterGrid">
+          <article class="sitter-card" data-name="anna" data-area="center" data-services="walk home">
+            <div class="sitter-image"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" alt="Portrait of Anna"><span class="sitter-badge">✓ Profile reviewed · demo</span><button class="sitter-heart" aria-label="Add Anna to favourites">♡</button></div>
+            <div class="sitter-info"><div class="sitter-name-row"><h3>Anna, 28</h3><span class="rating">★ 5.0 <small>(12)</small></span></div><div class="sitter-meta"><span>📍 City centre</span><span>Experience: 4 years</span></div><p>I love long walks and know how to keep energetic dogs engaged.</p><div class="tag-row"><span class="chip">Dog walks</span><span class="chip">Home visits</span><span class="chip">Dogs</span></div><div class="sitter-bottom"><div class="sitter-price"><strong>From ₽900</strong><small>per walk</small></div><button class="btn small" data-sitter="Anna">View profile</button></div></div>
+          </article>
+          <article class="sitter-card" data-name="max" data-area="north" data-services="stay home">
+            <div class="sitter-image"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80" alt="Portrait of Max"><span class="sitter-badge">✓ Profile reviewed · demo</span><button class="sitter-heart" aria-label="Add Max to favourites">♡</button></div>
+            <div class="sitter-info"><div class="sitter-name-row"><h3>Max, 31</h3><span class="rating">★ 4.9 <small>(9)</small></span></div><div class="sitter-meta"><span>📍 North</span><span>Experience: 6 years</span></div><p>I welcome pets into my home and have experience caring for dogs of different sizes.</p><div class="tag-row"><span class="chip">Pet sitting</span><span class="chip">Home visits</span><span class="chip">Dogs</span></div><div class="sitter-bottom"><div class="sitter-price"><strong>From ₽1,800</strong><small>per day</small></div><button class="btn small" data-sitter="Max">View profile</button></div></div>
+          </article>
+          <article class="sitter-card" data-name="maria" data-area="west" data-services="home stay">
+            <div class="sitter-image"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=80" alt="Portrait of Maria"><span class="sitter-badge">✓ Profile reviewed · demo</span><button class="sitter-heart" aria-label="Add Maria to favourites">♡</button></div>
+            <div class="sitter-info"><div class="sitter-name-row"><h3>Maria, 26</h3><span class="rating">★ 5.0 <small>(18)</small></span></div><div class="sitter-meta"><span>📍 West</span><span>Experience: 3 years</span></div><p>Calm, attentive care for cats and small dogs. I send regular photo updates.</p><div class="tag-row"><span class="chip">Home visits</span><span class="chip">Pet sitting</span><span class="chip">Cats</span></div><div class="sitter-bottom"><div class="sitter-price"><strong>From ₽700</strong><small>per visit</small></div><button class="btn small" data-sitter="Maria">View profile</button></div></div>
+          </article>
+          <article class="sitter-card" data-name="ilya" data-area="south" data-services="walk home">
+            <div class="sitter-image"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" alt="Portrait of Ilya"><span class="sitter-badge">✓ Profile reviewed · demo</span><button class="sitter-heart" aria-label="Add Ilya to favourites">♡</button></div>
+            <div class="sitter-info"><div class="sitter-name-row"><h3>Ilya, 29</h3><span class="rating">★ 4.9 <small>(15)</small></span></div><div class="sitter-meta"><span>📍 South</span><span>Experience: 5 years</span></div><p>I am an active dog walker, ideal for dogs who need plenty of movement and play.</p><div class="tag-row"><span class="chip">Dog walks</span><span class="chip">Home visits</span><span class="chip">Active dogs</span></div><div class="sitter-bottom"><div class="sitter-price"><strong>From ₽850</strong><small>per walk</small></div><button class="btn small" data-sitter="Ilya">View profile</button></div></div>
+          </article>
+          <article class="sitter-card" data-name="elena" data-area="center" data-services="stay home">
+            <div class="sitter-image"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80" alt="Portrait of Elena"><span class="sitter-badge">✓ Profile reviewed · demo</span><button class="sitter-heart" aria-label="Add Elena to favourites">♡</button></div>
+            <div class="sitter-info"><div class="sitter-name-row"><h3>Elena, 34</h3><span class="rating">★ 5.0 <small>(21)</small></span></div><div class="sitter-meta"><span>📍 City centre</span><span>Experience: 8 years</span></div><p>Gentle care for older pets and animals with special routines.</p><div class="tag-row"><span class="chip">Pet sitting</span><span class="chip">Home visits</span><span class="chip">Cats and dogs</span></div><div class="sitter-bottom"><div class="sitter-price"><strong>From ₽1,900</strong><small>per day</small></div><button class="btn small" data-sitter="Elena">View profile</button></div></div>
+          </article>
+          <article class="sitter-card" data-name="artem" data-area="north" data-services="walk">
+            <div class="sitter-image"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" alt="Portrait of Artem"><span class="sitter-badge">✓ Profile reviewed · demo</span><button class="sitter-heart" aria-label="Add Artem to favourites">♡</button></div>
+            <div class="sitter-info"><div class="sitter-name-row"><h3>Artem, 25</h3><span class="rating">★ 4.8 <small>(7)</small></span></div><div class="sitter-meta"><span>📍 North</span><span>Experience: 2 years</span></div><p>I help pets burn off energy and feel comfortable outdoors.</p><div class="tag-row"><span class="chip">Dog walks</span><span class="chip">Young dogs</span></div><div class="sitter-bottom"><div class="sitter-price"><strong>From ₽800</strong><small>per walk</small></div><button class="btn small" data-sitter="Artem">View profile</button></div></div>
+          </article>
+        </div>
+        <div class="catalog-foot"><span id="resultCount">Showing 6 demo profiles</span><span>Profiles, ratings, and prices are fictional and shown for interface demonstration only.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">It’s simple</span>
+          <h2>From search to peace of mind —<br>in four easy steps.</h2>
+          <p>We want every step to feel clear from the start — with no endless searching, hidden conditions, or uncertainty.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Tell us about your pet</h3><p>Share your pet’s species, age, habits, and care needs so we can suggest a suitable sitter.</p></article>
+          <article class="step"><h3>Choose the right person</h3><p>Review each profile, experience, feedback, and availability. Arrange a meet-and-greet if needed.</p></article>
+          <article class="step"><h3>Confirm the service</h3><p>Agree on the time, address, type of care, and any important instructions for the sitter.</p></article>
+          <article class="step"><h3>Stay connected</h3><p>Receive updates, photos, and a report. After the service, leave a review to help other pet owners.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-section" id="app">
+      <div class="container app-grid">
+        <div class="app-copy">
+          <span class="eyebrow" style="border-color:rgba(255,255,255,.24);color:#e9efdf;background:rgba(255,255,255,.06)">The Esti app</span>
+          <h2>Always<br>in the loop.</h2>
+          <p class="lead">Everything you need for pet care in one simple app. Find a sitter, follow a walk, and receive photo updates while you get on with your day.</p>
+          <div class="app-points">
+            <div class="app-point"><span class="mini-icon">⌖</span><div><b>Live walk tracking</b><span>See where your pet is walking and when the walk is expected to end.</span></div></div>
+            <div class="app-point"><span class="mini-icon">▣</span><div><b>Photo and video updates</b><span>Get snapshots of your pet’s day and updates on completed care tasks.</span></div></div>
+            <div class="app-point"><span class="mini-icon">♡</span><div><b>Pet profile</b><span>Keep routines, schedules, contacts, and important care instructions in one place.</span></div></div>
+          </div>
+          <a class="btn" href="#sitters" style="background:#f4eee3;color:#304a34">Explore sitters <span>→</span></a>
+          <p style="font-size:10px;color:#b9c9b5;margin-top:14px">App screens are a concept preview, not a released application.</p>
+        </div>
+        <div>
+          <div class="app-switch" role="tablist" aria-label="App screens">
+            <button class="app-tab active" data-screen="home" role="tab" aria-selected="true">Home</button>
+            <button class="app-tab" data-screen="walk" role="tab" aria-selected="false">Walk</button>
+            <button class="app-tab" data-screen="report" role="tab" aria-selected="false">Report</button>
+          </div>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-top"><span>9:41</span><span>●●●  ▰</span></div>
+              <div class="phone-screen" id="phoneScreen">
+                <div class="phone-title">Good morning, Anna</div>
+                <div class="phone-sub">How is your pet doing today?</div>
+                <div class="phone-banner"><b>Care is close, even when you’re busy</b><small>Find your sitter in just a few taps</small><span class="emoji">🐕</span></div>
+                <div class="phone-label">Sitters nearby</div>
+                <div class="phone-person"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=75" alt="Anna"><span><b>Anna</b><small>Walks · City centre</small></span><em>★ 5.0</em></div>
+                <div class="phone-person"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=75" alt="Max"><span><b>Max</b><small>Pet sitting · North</small></span><em>★ 4.9</em></div>
+              </div>
+              <div class="phone-nav"><span>⌂ Home</span><span>♡ Bookings</span><span>☻ Profile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container safety-grid">
+        <div class="safety-art"><span class="big-paw">🐾</span><div class="shield">✓</div></div>
+        <div>
+          <span class="eyebrow">Trust comes first</span>
+          <h2>Care begins<br>with safety.</h2>
+          <p class="lead">We want every sitter to meet clear standards, so owners know who they are trusting with their pet and under what conditions.</p>
+          <div class="safety-list">
+            <div class="safety-row"><span class="check">✓</span><div><b>Identity checks and an interview</b><span>Identity verification, an interview, and an assessment of the candidate’s experience.</span></div></div>
+            <div class="safety-row"><span class="check">✓</span><div><b>Animal-care skills</b><span>A review of training, practical experience, and readiness to follow the owner’s instructions.</span></div></div>
+            <div class="safety-row"><span class="check">✓</span><div><b>Support during a booking</b><span>A contact channel for questions and help if something unexpected happens.</span></div></div>
+            <div class="safety-row"><span class="check">✓</span><div><b>Insurance protection — planned</b><span>A partner insurance programme for selected risks is being considered.</span></div></div>
+          </div>
+          <div class="notice">Please note: Esti is a student business project. Vetting, support, GPS features, and the insurance programme describe the planned service standard; they are not currently operating services or active insurance coverage.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">About Esti</span>
+          <h2>More than just<br>a pet-sitting service.</h2>
+          <p>Esti is a concept for a professional platform that helps pet owners find reliable people to care for their pets every day.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <span class="demo-label">Our mission</span>
+            <p class="mission-quote">“To help every pet feel safe and every owner feel at ease, even when they are far away.”</p>
+            <p style="color:var(--muted);font-size:13px;margin:0">We combine human care with digital tools to make finding reliable help simple and transparent.</p>
+          </div>
+          <div class="about-card">
+            <span class="demo-label">Planned launch locations</span>
+            <h3 style="font-family:var(--serif);font-size:27px;font-weight:500;margin:15px 0 8px">Starting in major cities</h3>
+            <p style="color:var(--muted);font-size:13px">The pilot is planned for cities with many working pet owners and well-developed digital infrastructure.</p>
+            <div class="city-pills"><span>Moscow</span><span>Saint Petersburg</span><span>Kazan</span><span>Yekaterinburg</span></div>
+            <p style="color:var(--muted);font-size:11px;margin:20px 0 0">These cities are proposed launch locations, not areas where the service is currently available.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Frequently asked questions</span>
+          <h2>What should you know?</h2>
+          <p>Here are quick answers to questions from pet owners and future sitters.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq"><button type="button"><span>How does Esti vet sitters?</span><span>＋</span></button><div class="faq-content">In the planned model, each candidate completes an identity check, an interview, and an assessment of their animal-care experience. Some services may require additional proof of skills.</div></div>
+          <div class="faq"><button type="button"><span>Can I meet the sitter in advance?</span><span>＋</span></button><div class="faq-content">Yes. We plan to offer meet-and-greets so owners can discuss their pet’s habits, daily routine, and any special care requirements.</div></div>
+          <div class="faq"><button type="button"><span>Will I receive photos of my pet?</span><span>＋</span></button><div class="faq-content">Yes. Photo and video updates are part of the service concept. Their frequency and format will be agreed when booking.</div></div>
+          <div class="faq"><button type="button"><span>What about insurance?</span><span>＋</span></button><div class="faq-content">We are considering a partner insurance programme. Covered incidents, limits, and terms must be agreed with an insurance provider before launch.</div></div>
+          <div class="faq"><button type="button"><span>Is Esti accepting real bookings yet?</span><span>＋</span></button><div class="faq-content">No. This is a demo website for a student project. Sitter cards, prices, ratings, and forms are interactive examples only and do not create real bookings.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <div class="cta-box">
+          <div><h2>Every pet deserves their person.</h2><p>Discover the Esti concept and imagine what a new generation of pet care could look like.</p></div>
+          <button class="btn" data-open-modal="owner">Explore the demo <span>→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#home">
+            <svg class="brand-mark" viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M7 23 25 8l18 15" stroke="#c6d3bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 21c-6-8-16 0 0 12 16-12 6-20 0-12Z" fill="#c6d3bf"/><path d="M13 25v15h24V25" stroke="#c6d3bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/></svg>
+            <span><span class="brand-name">Esti</span><span class="brand-caption">care starts at home</span></span>
+          </a>
+          <p class="footer-desc">Professional care for pets. Peace of mind for the people who love them.</p>
+        </div>
+        <div class="footer-col"><b>Services</b><a href="#services">Services</a><a href="#sitters">Sitters</a><a href="#how">How it works</a><a href="#app">App preview</a></div>
+        <div class="footer-col"><b>Company</b><a href="#about">Our mission</a><a href="#safety">Safety</a><a href="#faq">FAQs</a></div>
+        <div class="footer-col"><b>Contact</b><a href="mailto:hello@esti.example">hello@esti.example</a><a href="#about">Partnerships</a><a href="#sitters" data-open-modal="sitter">Become a sitter</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Esti. Student project concept.</span><span>Demo website · Real bookings are not available yet</span></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <span class="eyebrow">Esti · demo</span>
+      <h3 id="modalTitle">Let’s get acquainted</h3>
+      <p id="modalText">Enter your details — in the real service, you would be able to request a sitter here. For now, this form is an interface demo.</p>
+      <form class="form-grid" id="demoForm">
+        <label>Your name<input name="name" placeholder="For example, Anna" required></label>
+        <label>Phone or email<input name="contact" placeholder="How can we contact you?" required></label>
+        <label>What do you need?
+          <select name="service"><option>Walk</option><option>Home visit</option><option>Pet sitting</option><option>I’d like to become a sitter</option></select>
+        </label>
+        <label>Comment<textarea name="comment" placeholder="Tell us a little about your pet (optional)"></textarea></label>
+        <button class="btn" type="submit">Send demo request <span>→</span></button>
+        <small style="color:var(--muted);font-size:10px">Your data is not sent to a server or saved.</small>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent = '☰';
+    }));
+
+    // Active navigation state
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navAnchors = [...document.querySelectorAll('.nav-links a')];
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    // Sitter filters
+    const searchInput = document.getElementById('sitterSearch');
+    const serviceFilter = document.getElementById('serviceFilter');
+    const areaFilter = document.getElementById('areaFilter');
+    const sitterCards = [...document.querySelectorAll('.sitter-card')];
+    const resultCount = document.getElementById('resultCount');
+    function filterSitters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const service = serviceFilter.value;
+      const area = areaFilter.value;
+      let visible = 0;
+      sitterCards.forEach(card => {
+        const matchQuery = !query || card.innerText.toLowerCase().includes(query) || card.dataset.name.includes(query);
+        const matchService = service === 'all' || card.dataset.services.split(' ').includes(service);
+        const matchArea = area === 'all' || card.dataset.area === area;
+        const show = matchQuery && matchService && matchArea;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      let empty = document.getElementById('emptySitters');
+      if (!visible && !empty) {
+        empty = document.createElement('div'); empty.id = 'emptySitters'; empty.className = 'empty-state';
+        empty.textContent = 'No sitters match your search. Try changing the filters.';
+        document.getElementById('sitterGrid').appendChild(empty);
+      } else if (visible && empty) empty.remove();
+      resultCount.textContent = `Showing ${visible} of 6 demo profiles`;
+    }
+    [searchInput, serviceFilter, areaFilter].forEach(el => el.addEventListener('input', filterSitters));
+
+    // Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+    }
+
+    // Modal
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    function openModal(kind, sitterName='') {
+      if (sitterName) {
+        modalTitle.textContent = `Meet ${sitterName}`;
+        modalText.textContent = `In the live Esti service, you would be able to request a meet-and-greet with ${sitterName} here. This is currently an interface demo.`;
+      } else if (kind === 'sitter') {
+        modalTitle.textContent = 'Become an Esti sitter';
+        modalText.textContent = 'Tell us about yourself. In the live service, the Esti team would contact you for an interview and experience review.';
+      } else {
+        modalTitle.textContent = 'Let’s get acquainted';
+        modalText.textContent = 'Enter your details — in the real service, you would be able to request a sitter here. For now, this form is an interface demo.';
+      }
+      backdrop.classList.add('show'); document.body.style.overflow = 'hidden';
+    }
+    function closeModal() { backdrop.classList.remove('show'); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-open-modal]').forEach(btn => btn.addEventListener('click', () => openModal(btn.dataset.openModal)));
+    document.querySelectorAll('[data-sitter]').forEach(btn => btn.addEventListener('click', () => openModal('sitter', btn.dataset.sitter)));
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('demoForm').addEventListener('submit', e => {
+      e.preventDefault(); closeModal(); e.target.reset();
+      showToast('Thank you! This is a demo form — no data has been sent.');
+    });
+
+    // Favourites
+    document.querySelectorAll('.sitter-heart').forEach(btn => btn.addEventListener('click', () => {
+      btn.classList.toggle('liked'); btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+      showToast(btn.classList.contains('liked') ? 'Sitter added to favourites (demo).' : 'Sitter removed from favourites (demo).');
+    }));
+
+    // App screen switcher
+    const phoneScreen = document.getElementById('phoneScreen');
+    const appTabs = [...document.querySelectorAll('.app-tab')];
+    const screens = {
+      home: `<div class="phone-title">Good morning, Anna</div><div class="phone-sub">How is your pet doing today?</div><div class="phone-banner"><b>Care is close, even when you’re busy</b><small>Find your sitter in just a few taps</small><span class="emoji">🐕</span></div><div class="phone-label">Sitters nearby</div><div class="phone-person"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=75" alt="Anna"><span><b>Anna</b><small>Walks · City centre</small></span><em>★ 5.0</em></div><div class="phone-person"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=75" alt="Max"><span><b>Max</b><small>Pet sitting · North</small></span><em>★ 4.9</em></div>`,
+      walk: `<div class="phone-title">Walk in progress</div><div class="phone-sub">Bailey is walking with Anna · 10:32</div><div class="phone-map"><svg viewBox="0 0 260 166" preserveAspectRatio="none"><rect width="260" height="166" fill="#e6eadf"/><path d="M-10 35 270 110M-10 125 270 42M55 -10 95 180M195 -10 158 180" stroke="#fffdf8" stroke-width="15"/><path d="M-10 35 270 110M-10 125 270 42M55 -10 95 180M195 -10 158 180" stroke="#c8d3c1" stroke-width="1.5"/><path d="M47 125 Q70 95 105 99 T166 53 T220 70" fill="none" stroke="#547b55" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 5"/><circle cx="47" cy="125" r="7" fill="#547b55" stroke="white" stroke-width="3"/><circle cx="220" cy="70" r="7" fill="#e99f7c" stroke="white" stroke-width="3"/><text x="14" y="18" fill="#62745f" font-size="8">Park near home</text></svg></div><div class="phone-status"><span></span><b>Route updating</b></div><div class="phone-card"><b>Anna · sitter</b>The walk started at 10:15. Expected to finish at 11:00.</div>`,
+      report: `<div class="phone-title">Well done, Bailey!</div><div class="phone-sub">Walk report · today, 11:02</div><div class="phone-banner" style="min-height:100px"><b>Walk completed</b><small>45 minutes outdoors</small><span class="emoji">🐾</span></div><div class="phone-label">Photos from Anna</div><div class="phone-report"><div>🐕</div><div>🌳</div><div>🦴</div></div><div class="phone-card"><b>Sitter’s note</b>Bailey had a great walk, stayed active, and enjoyed some playtime. Fresh water was offered afterwards.</div>`
+    };
+    appTabs.forEach(tab => tab.addEventListener('click', () => {
+      appTabs.forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+      phoneScreen.innerHTML = screens[tab.dataset.screen];
+    }));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq button').forEach(button => button.addEventListener('click', () => {
+      const item = button.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq').forEach(faq => faq.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }));
+  </script>
+</body>
+</html>
